@@ -1,0 +1,38 @@
+{
+  "name": "claude-slack-agents",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "NODE_TLS_REJECT_UNAUTHORIZED=0 tsx watch src/index.ts",
+    "bot:planner": "NODE_TLS_REJECT_UNAUTHORIZED=0 tsx watch src/bots/planner-bot.ts",
+    "bot:designer": "NODE_TLS_REJECT_UNAUTHORIZED=0 tsx watch src/bots/designer-bot.ts",
+    "bot:frontend": "NODE_TLS_REJECT_UNAUTHORIZED=0 tsx watch src/bots/frontend-bot.ts",
+    "bot:qa": "NODE_TLS_REJECT_UNAUTHORIZED=0 tsx watch src/bots/qa-bot.ts",
+    "bot:agents": "concurrently -n plan,design,front,qa \"npm run bot:planner\" \"npm run bot:designer\" \"npm run bot:frontend\" \"npm run bot:qa\"",
+    "bot:all": "concurrently -n orch,plan,design,front,qa \"npm run dev\" \"npm run bot:planner\" \"npm run bot:designer\" \"npm run bot:frontend\" \"npm run bot:qa\"",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.39.0",
+    "@slack/bolt": "^4.4.0",
+    "@slack/web-api": "^7.15.0",
+    "dotenv": "^17.0.0"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.2",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "concurrently": "^9.2.1",
+    "jsdom": "^29.0.2",
+    "react": "^19.2.5",
+    "react-dom": "^19.2.5",
+    "tsx": "^4.21.0",
+    "typescript": "5.9",
+    "vitest": "^4.1.4"
+  }
+}
